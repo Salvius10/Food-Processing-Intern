@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'update/style.css' %}">
+    <title>Document</title>
+</head>
+<body style="background-image: url({% static 'update/bench.jpg' %})">
+    <div id="container">
+       <header>Update Vendor Details</header>
+       <form method="post">
+        {% csrf_token %}
+          <fieldset>
+             <br/>
+             <input type="text" name="vendor-name" id="username" placeholder="Vendor Name" value="{{upd.vendorname}}" required autofocus>
+             <br/><br/>
+             <input type="email" name="email" id="email" placeholder="E-mail" value="{{upd.email}}" required>
+             <br/><br/>
+             <input type="password" name="password1" id="password" placeholder="Password" value="{{upd.password}}" required>
+             <br/><br/>
+             <input type="text" name="item-name" placeholder="Item Name" value="{{upd.itemname}}" required>
+             <input type="text" name="item-quantity" placeholder="Item Quantity"  value="{{upd.itemquantity}}" required>
+             <br/> <br/> <br/>
+             <label for="submit"></label>
+             <input type="submit" id="submit" value="UPDATE">
+          </fieldset>
+       </form>
+    </div>
+ </body>
+</html>
